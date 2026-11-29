@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABC 寫字本 — 語音檔檢查 (audio_check)</title>
+<style>
+  body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #EAF2EF; color: #1E2B37; margin: 0; padding: 24px 16px 48px; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { margin: 0 0 8px; font-size: 28px; }
+  .meta { color: #56666F; margin: 0 0 20px; font-size: 15px; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .btn { background: #EE7A16; color: #fff; border: 0; border-radius: 10px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-size: 15px; }
+  .btn.sec { background: #1E2B37; }
+  h2 { margin: 24px 0 10px; font-size: 20px; border-bottom: 2px solid #DCE8E4; padding-bottom: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .item { background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(30,43,55,.08); }
+  .item.fail { outline: 2px solid #D3443A; background: #fff5f5; }
+  .item.playing { outline: 2px solid #EE7A16; }
+  .play { background: #11806F; color: #fff; border: 0; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 700; font-size: 14px; flex: none; }
+  .play:hover { opacity: .9; }
+  .id { font-family: ui-monospace, Consolas, monospace; font-size: 13px; background: #EAF2EF; padding: 2px 6px; border-radius: 6px; flex: none; }
+  .txt { font-weight: 700; font-size: 16px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .dur { font-size: 13px; color: #56666F; flex: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ABC 寫字本 — 語音檔檢查</h1>
+  <p class="meta">共 58 個語音檔（英文 26 個：en-US-JennyNeural, -15%；中文 32 個：zh-TW-HsiaoChenNeural, -5%）。點擊任一播放鍵試聽。</p>
+  <div class="toolbar">
+    <button class="btn" id="playAllEn" type="button">依序播放 A–Z</button>
+    <button class="btn sec" id="stopBtn" type="button">停止播放</button>
+    <span id="nowPlaying" class="meta" style="margin:0"></span>
+  </div>
+  <h2>英文字母名稱 (audio/en/A.mp3 ～ Z.mp3)</h2>
+  <div class="grid" id="enGrid">
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/A.mp3">▶ 播放</button><code class="id">en:A</code><span class="txt">A.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/B.mp3">▶ 播放</button><code class="id">en:B</code><span class="txt">B.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/C.mp3">▶ 播放</button><code class="id">en:C</code><span class="txt">C.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/D.mp3">▶ 播放</button><code class="id">en:D</code><span class="txt">D.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/E.mp3">▶ 播放</button><code class="id">en:E</code><span class="txt">E.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/F.mp3">▶ 播放</button><code class="id">en:F</code><span class="txt">F.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/G.mp3">▶ 播放</button><code class="id">en:G</code><span class="txt">G.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/H.mp3">▶ 播放</button><code class="id">en:H</code><span class="txt">H.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/I.mp3">▶ 播放</button><code class="id">en:I</code><span class="txt">I.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/J.mp3">▶ 播放</button><code class="id">en:J</code><span class="txt">J.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/K.mp3">▶ 播放</button><code class="id">en:K</code><span class="txt">K.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/L.mp3">▶ 播放</button><code class="id">en:L</code><span class="txt">L.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/M.mp3">▶ 播放</button><code class="id">en:M</code><span class="txt">M.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/N.mp3">▶ 播放</button><code class="id">en:N</code><span class="txt">N.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/O.mp3">▶ 播放</button><code class="id">en:O</code><span class="txt">O.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/P.mp3">▶ 播放</button><code class="id">en:P</code><span class="txt">P.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/Q.mp3">▶ 播放</button><code class="id">en:Q</code><span class="txt">Q.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/R.mp3">▶ 播放</button><code class="id">en:R</code><span class="txt">R.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/S.mp3">▶ 播放</button><code class="id">en:S</code><span class="txt">S.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/T.mp3">▶ 播放</button><code class="id">en:T</code><span class="txt">T.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/U.mp3">▶ 播放</button><code class="id">en:U</code><span class="txt">U.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/V.mp3">▶ 播放</button><code class="id">en:V</code><span class="txt">V.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/W.mp3">▶ 播放</button><code class="id">en:W</code><span class="txt">W.</span><span class="dur">1.92s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/X.mp3">▶ 播放</button><code class="id">en:X</code><span class="txt">X.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/Y.mp3">▶ 播放</button><code class="id">en:Y</code><span class="txt">Y.</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/Z.mp3">▶ 播放</button><code class="id">en:Z</code><span class="txt">Z.</span><span class="dur">1.87s</span></div>
+  </div>
+  <h2>中文口訣與提示 (audio/zh/&lt;id&gt;.mp3)</h2>
+  <div class="grid" id="zhGrid">
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_zhi.mp3">▶ 播放</button><code class="id">zh:v_zhi</code><span class="txt">直</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_heng.mp3">▶ 播放</button><code class="id">zh:v_heng</code><span class="txt">橫</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_xiexia.mp3">▶ 播放</button><code class="id">zh:v_xiexia</code><span class="txt">斜下</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_xieshang.mp3">▶ 播放</button><code class="id">zh:v_xieshang</code><span class="txt">斜上</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_banyuan.mp3">▶ 播放</button><code class="id">zh:v_banyuan</code><span class="txt">半圓</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_dabanyuan.mp3">▶ 播放</button><code class="id">zh:v_dabanyuan</code><span class="txt">大半圓</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_wan.mp3">▶ 播放</button><code class="id">zh:v_wan</code><span class="txt">彎</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_hengzhe.mp3">▶ 播放</button><code class="id">zh:v_hengzhe</code><span class="txt">橫折</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_zhigou.mp3">▶ 播放</button><code class="id">zh:v_zhigou</code><span class="txt">直勾</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_yuan.mp3">▶ 播放</button><code class="id">zh:v_yuan</code><span class="txt">圓</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_banyuanxie.mp3">▶ 播放</button><code class="id">zh:v_banyuanxie</code><span class="txt">半圓斜下</span><span class="dur">1.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_wanwan.mp3">▶ 播放</button><code class="id">zh:v_wanwan</code><span class="txt">彎彎</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_xiawanshang.mp3">▶ 播放</button><code class="id">zh:v_xiawanshang</code><span class="txt">下彎上</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_hengwan.mp3">▶ 播放</button><code class="id">zh:v_hengwan</code><span class="txt">橫彎</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_wanzhi.mp3">▶ 播放</button><code class="id">zh:v_wanzhi</code><span class="txt">彎直</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_gong.mp3">▶ 播放</button><code class="id">zh:v_gong</code><span class="txt">拱</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_dian.mp3">▶ 播放</button><code class="id">zh:v_dian</code><span class="txt">點</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_xiaowan.mp3">▶ 播放</button><code class="id">zh:v_xiaowan</code><span class="txt">小彎</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/v_zhiwan.mp3">▶ 播放</button><code class="id">zh:v_zhiwan</code><span class="txt">直彎</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/g_s0.mp3">▶ 播放</button><code class="id">zh:g_s0</code><span class="txt">看一看，怎麼寫</span><span class="dur">2.69s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/g_s1.mp3">▶ 播放</button><code class="id">zh:g_s1</code><span class="txt">描一描，從橘色圓點開始</span><span class="dur">3.72s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/g_s2.mp3">▶ 播放</button><code class="id">zh:g_s2</code><span class="txt">跟著虛線寫</span><span class="dur">2.21s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/g_s3.mp3">▶ 播放</button><code class="id">zh:g_s3</code><span class="txt">自己寫寫看</span><span class="dur">2.18s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/g_say.mp3">▶ 播放</button><code class="id">zh:g_say</code><span class="txt">一起說</span><span class="dur">1.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/w_start.mp3">▶ 播放</button><code class="id">zh:w_start</code><span class="txt">要從橘色圓點開始寫喔</span><span class="dur">3.26s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/w_dir.mp3">▶ 播放</button><code class="id">zh:w_dir</code><span class="txt">方向反了，跟著箭頭寫</span><span class="dur">3.31s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/w_short.mp3">▶ 播放</button><code class="id">zh:w_short</code><span class="txt">還沒寫完，要寫到尾巴喔</span><span class="dur">3.53s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/w_off.mp3">▶ 播放</button><code class="id">zh:w_off</code><span class="txt">有點跑出去了，慢慢寫</span><span class="dur">3.41s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/p_combo.mp3">▶ 播放</button><code class="id">zh:p_combo</code><span class="txt">一筆寫完，很棒</span><span class="dur">2.69s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/p_star.mp3">▶ 播放</button><code class="id">zh:p_star</code><span class="txt">得到一顆星星</span><span class="dur">2.23s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/p_again.mp3">▶ 播放</button><code class="id">zh:p_again</code><span class="txt">又完成一次</span><span class="dur">2.16s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/zh/p_sticker.mp3">▶ 播放</button><code class="id">zh:p_sticker</code><span class="txt">太棒了，得到新貼紙</span><span class="dur">3.14s</span></div>
+  </div>
+</div>
+<script>
+(() => {
+  let curAudio = null;
+  let curRow = null;
+  let queueCancel = false;
+  const nowEl = document.getElementById("nowPlaying");
+
+  function stopCurrent() {
+    queueCancel = true;
+    if (curAudio) {
+      curAudio.pause();
+      curAudio.currentTime = 0;
+      curAudio = null;
+    }
+    if (curRow) {
+      curRow.classList.remove("playing");
+      curRow = null;
+    }
+    nowEl.textContent = "";
+  }
+
+  function playRow(row) {
+    return new Promise((resolve) => {
+      const btn = row.querySelector(".play");
+      const src = btn.dataset.src;
+      const id = row.querySelector(".id").textContent;
+      const txt = row.querySelector(".txt").textContent;
+      if (curAudio) { curAudio.pause(); curAudio = null; }
+      if (curRow) curRow.classList.remove("playing");
+      const audio = new Audio(src);
+      curAudio = audio;
+      curRow = row;
+      row.classList.add("playing");
+      nowEl.textContent = `播放中：${id} (${txt})`;
+      const finish = () => {
+        if (curRow === row) row.classList.remove("playing");
+        if (curAudio === audio) curAudio = null;
+        resolve();
+      };
+      audio.onended = finish;
+      audio.onerror = finish;
+      audio.play().catch(finish);
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest(".play");
+    if (!btn) return;
+    stopCurrent();
+    queueCancel = false;
+    playRow(btn.closest(".item"));
+  });
+
+  document.getElementById("stopBtn").addEventListener("click", stopCurrent);
+
+  document.getElementById("playAllEn").addEventListener("click", async () => {
+    stopCurrent();
+    queueCancel = false;
+    const rows = [...document.querySelectorAll("#enGrid .item")];
+    for (const row of rows) {
+      if (queueCancel) break;
+      await playRow(row);
+      if (queueCancel) break;
+      await new Promise((r) => setTimeout(r, 150));
+    }
+    if (!queueCancel) nowEl.textContent = "A–Z 播放完畢";
+  });
+})();
+</script>
+</body>
+</html>
