@@ -24,8 +24,14 @@ ZH_VOICE = "zh-TW-HsiaoChenNeural"
 ZH_RATE = "-5%"
 EN_VOICE = "en-US-JennyNeural"
 EN_RATE = "-15%"
-MIN_DUR = 0.2
-MAX_DUR = 4.0
+MIN_DUR = 0.25
+MAX_DUR = 3.5
+TRIM_FILTER = (
+    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,"
+    "areverse,"
+    "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.12,"
+    "areverse"
+)
 
 
 def parse_zh_from_index(index_path: Path) -> dict[str, str]:
@@ -70,6 +76,30 @@ async def synthesize_once(text: str, voice: str, rate: str, out_path: Path) -> N
     await comm.save(str(out_path))
 
 
+def trim_audio(raw_path: Path, out_path: Path) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-hide_banner",
+            "-loglevel",
+            "error",
+            "-i",
+            str(raw_path),
+            "-af",
+            TRIM_FILTER,
+            "-ac",
+            "1",
+            "-b:a",
+            "48k",
+            str(out_path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+
+
 async def generate_one(
     sem: asyncio.Semaphore,
     tag: str,
@@ -80,11 +110,13 @@ async def generate_one(
 ) -> dict:
     async with sem:
         out_path.parent.mkdir(parents=True, exist_ok=True)
+        raw_path = out_path.with_suffix(".raw.mp3")
         last_err = None
         dur = None
         for attempt in (1, 2):
             try:
-                await synthesize_once(text, voice, rate, out_path)
+                await synthesize_once(text, voice, rate, raw_path)
+                trim_audio(raw_path, out_path)
                 dur = probe_duration(out_path)
                 if dur is not None and MIN_DUR <= dur <= MAX_DUR:
                     status = "OK" if attempt == 1 else "OK(retry)"
@@ -100,6 +132,8 @@ async def generate_one(
                 last_err = f"duration={dur}s out of [{MIN_DUR}, {MAX_DUR}]"
             except Exception as exc:
                 last_err = str(exc)
+            finally:
+                raw_path.unlink(missing_ok=True)
             print(f"[RETRY {attempt}] {tag}: {last_err}")
 
         print(f"[FAIL] {tag:<18} -> {out_path.relative_to(ROOT)} ({last_err}) | {text}")

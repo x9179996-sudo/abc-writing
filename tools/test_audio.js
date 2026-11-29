@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const { execFileSync } = require('child_process');
+const { execFileSync, spawnSync } = require('child_process');
 
 const rootDir = path.resolve(__dirname, '..');
 const indexPath = path.join(rootDir, 'index.html');
@@ -25,6 +25,37 @@ function getDuration(filePath) {
     filePath
   ], { encoding: 'utf8' });
   return parseFloat(out.trim());
+}
+
+function measureSilence(filePath, totalDur) {
+  const res = spawnSync('ffmpeg', [
+    '-hide_banner',
+    '-i', filePath,
+    '-af', 'silencedetect=n=-40dB:d=0.05',
+    '-f', 'null', '-'
+  ], { encoding: 'utf8' });
+  const lines = (res.stderr || '').split(/\r?\n/);
+  const intervals = [];
+  let curStart = null;
+  for (const line of lines) {
+    const ms = line.match(/silence_start:\s*([\d.-]+)/);
+    if (ms) curStart = parseFloat(ms[1]);
+    const me = line.match(/silence_end:\s*([\d.]+)\s*\|\s*silence_duration:\s*([\d.]+)/);
+    if (me) {
+      intervals.push({ start: curStart !== null ? curStart : 0, end: parseFloat(me[1]), dur: parseFloat(me[2]) });
+      curStart = null;
+    }
+  }
+  const leadIv = intervals.find((iv) => iv.start <= 0.02);
+  const lead = leadIv ? leadIv.end : 0;
+  let trail = 0;
+  if (curStart !== null) {
+    trail = Math.max(0, totalDur - curStart);
+  } else if (intervals.length > 0) {
+    const last = intervals[intervals.length - 1];
+    if (Math.abs(last.end - totalDur) <= 0.05) trail = last.dur;
+  }
+  return { lead, trail };
 }
 
 console.log('========================================');
@@ -63,8 +94,8 @@ for (const ch of letKeys) {
 console.log(`[PASS] 口訣數量與筆畫數一致: ${chantCountOk} / ${letKeys.length} 字母`);
 console.log(`[${zhRefErrors === 0 ? 'PASS' : 'FAIL'}] CHANT 用到的所有 id 皆存在於 ZH 裡 (錯誤: ${zhRefErrors})\n`);
 
-// 2. 檢查 audio/zh/ 與 audio/en/ 檔案存在與長度 (0.2 ~ 4.0 秒)
-console.log('--- 2. 語音檔存在與秒數檢查 (0.20s ~ 4.00s) ---');
+// 2. 檢查 audio/zh/ 與 audio/en/ 檔案存在、長度 (0.25 ~ 3.50 秒) 與前後空白 (開頭 <= 0.08s, 結尾 <= 0.20s)
+console.log('--- 2. 語音檔存在、總長與前後空白檢查 (總長 0.25~3.50s, 開頭 <= 0.08s, 結尾 <= 0.20s) ---');
 const zhDir = path.join(rootDir, 'audio', 'zh');
 const enDir = path.join(rootDir, 'audio', 'en');
 const zhIds = Object.keys(ZH);
@@ -73,34 +104,31 @@ const enIds = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 let fileOk = 0;
 let fileFail = 0;
 
-console.log(`[中文 audio/zh/*.mp3 共 ${zhIds.length} 個]`);
-for (const id of zhIds) {
-  const fp = path.join(zhDir, `${id}.mp3`);
-  if (!fs.existsSync(fp)) {
-    console.log(`  [FAIL] audio/zh/${id}.mp3 -> 檔案不存在`);
+function checkAudioFile(relPath, fullPath, label) {
+  if (!fs.existsSync(fullPath)) {
+    console.log(`  [FAIL] ${relPath} -> 檔案不存在`);
     fileFail++;
     errors++;
-    continue;
+    return;
   }
-  const dur = getDuration(fp);
-  const ok = Number.isFinite(dur) && dur >= 0.2 && dur <= 4.0;
+  const dur = getDuration(fullPath);
+  const { lead, trail } = measureSilence(fullPath, dur);
+  const durOk = Number.isFinite(dur) && dur >= 0.25 && dur <= 3.5;
+  const leadOk = lead <= 0.08;
+  const trailOk = trail <= 0.2;
+  const ok = durOk && leadOk && trailOk;
   if (ok) fileOk++; else { fileFail++; errors++; }
-  console.log(`  [${ok ? 'PASS' : 'FAIL'}] audio/zh/${id}.mp3 : ${dur.toFixed(3)}s (${ZH[id]})`);
+  console.log(`  [${ok ? 'PASS' : 'FAIL'}] ${relPath} : 總長 ${dur.toFixed(3)}s | 開頭空白 ${lead.toFixed(3)}s | 結尾空白 ${trail.toFixed(3)}s (${label})`);
+}
+
+console.log(`[中文 audio/zh/*.mp3 共 ${zhIds.length} 個]`);
+for (const id of zhIds) {
+  checkAudioFile(`audio/zh/${id}.mp3`, path.join(zhDir, `${id}.mp3`), ZH[id]);
 }
 
 console.log(`\n[英文 audio/en/*.mp3 共 ${enIds.length} 個]`);
 for (const ch of enIds) {
-  const fp = path.join(enDir, `${ch}.mp3`);
-  if (!fs.existsSync(fp)) {
-    console.log(`  [FAIL] audio/en/${ch}.mp3 -> 檔案不存在`);
-    fileFail++;
-    errors++;
-    continue;
-  }
-  const dur = getDuration(fp);
-  const ok = Number.isFinite(dur) && dur >= 0.2 && dur <= 4.0;
-  if (ok) fileOk++; else { fileFail++; errors++; }
-  console.log(`  [${ok ? 'PASS' : 'FAIL'}] audio/en/${ch}.mp3 : ${dur.toFixed(3)}s (${ch}.)`);
+  checkAudioFile(`audio/en/${ch}.mp3`, path.join(enDir, `${ch}.mp3`), `${ch}.`);
 }
 
 console.log('\n========================================');
