@@ -94,17 +94,18 @@ for (const ch of letKeys) {
 console.log(`[PASS] 口訣數量與筆畫數一致: ${chantCountOk} / ${letKeys.length} 字母`);
 console.log(`[${zhRefErrors === 0 ? 'PASS' : 'FAIL'}] CHANT 用到的所有 id 皆存在於 ZH 裡 (錯誤: ${zhRefErrors})\n`);
 
-// 2. 檢查 audio/zh/ 與 audio/en/ 檔案存在、長度 (0.25 ~ 3.50 秒) 與前後空白 (開頭 <= 0.08s, 結尾 <= 0.20s)
-console.log('--- 2. 語音檔存在、總長與前後空白檢查 (總長 0.25~3.50s, 開頭 <= 0.08s, 結尾 <= 0.20s) ---');
+// 2. 檢查 audio/zh/ (32 檔) 與 audio/en/ (big_A~Z, small_a~z 共 52 檔) 存在、總長與前後空白
+console.log('--- 2. 語音檔存在、總長與前後空白檢查 ---');
 const zhDir = path.join(rootDir, 'audio', 'zh');
 const enDir = path.join(rootDir, 'audio', 'en');
 const zhIds = Object.keys(ZH);
-const enIds = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const upperIds = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const lowerIds = 'abcdefghijklmnopqrstuvwxyz'.split('');
 
 let fileOk = 0;
 let fileFail = 0;
 
-function checkAudioFile(relPath, fullPath, label) {
+function checkAudioFile(relPath, fullPath, label, { minDur, maxDur, maxLead, maxTrail }) {
   if (!fs.existsSync(fullPath)) {
     console.log(`  [FAIL] ${relPath} -> 檔案不存在`);
     fileFail++;
@@ -113,28 +114,53 @@ function checkAudioFile(relPath, fullPath, label) {
   }
   const dur = getDuration(fullPath);
   const { lead, trail } = measureSilence(fullPath, dur);
-  const durOk = Number.isFinite(dur) && dur >= 0.25 && dur <= 3.5;
-  const leadOk = lead <= 0.08;
-  const trailOk = trail <= 0.2;
+  const durOk = Number.isFinite(dur) && dur >= minDur && dur <= maxDur;
+  const leadOk = lead <= maxLead;
+  const trailOk = trail <= maxTrail;
   const ok = durOk && leadOk && trailOk;
   if (ok) fileOk++; else { fileFail++; errors++; }
   console.log(`  [${ok ? 'PASS' : 'FAIL'}] ${relPath} : 總長 ${dur.toFixed(3)}s | 開頭空白 ${lead.toFixed(3)}s | 結尾空白 ${trail.toFixed(3)}s (${label})`);
 }
 
-console.log(`[中文 audio/zh/*.mp3 共 ${zhIds.length} 個]`);
+console.log(`[中文 audio/zh/*.mp3 共 ${zhIds.length} 個 | 總長 0.25~3.50s, 開頭 <= 0.08s, 結尾 <= 0.20s]`);
 for (const id of zhIds) {
-  checkAudioFile(`audio/zh/${id}.mp3`, path.join(zhDir, `${id}.mp3`), ZH[id]);
+  checkAudioFile(`audio/zh/${id}.mp3`, path.join(zhDir, `${id}.mp3`), ZH[id], {
+    minDur: 0.25, maxDur: 3.5, maxLead: 0.08, maxTrail: 0.2
+  });
 }
 
-console.log(`\n[英文 audio/en/*.mp3 共 ${enIds.length} 個]`);
-for (const ch of enIds) {
-  checkAudioFile(`audio/en/${ch}.mp3`, path.join(enDir, `${ch}.mp3`), `${ch}.`);
+console.log(`\n[英文 audio/en/big_*.mp3 & small_*.mp3 共 ${upperIds.length + lowerIds.length} 個 | 總長 0.40~2.50s, 開頭 <= 0.08s, 結尾 <= 0.25s]`);
+for (const ch of upperIds) {
+  checkAudioFile(`audio/en/big_${ch}.mp3`, path.join(enDir, `big_${ch}.mp3`), `Big ${ch}.`, {
+    minDur: 0.4, maxDur: 2.5, maxLead: 0.08, maxTrail: 0.25
+  });
+}
+for (const ch of lowerIds) {
+  checkAudioFile(`audio/en/small_${ch}.mp3`, path.join(enDir, `small_${ch}.mp3`), `Small ${ch.toUpperCase()}.`, {
+    minDur: 0.4, maxDur: 2.5, maxLead: 0.08, maxTrail: 0.25
+  });
 }
 
+console.log('\n--- 3. 檢查舊版單字母音檔 (audio/en/A.mp3 ~ Z.mp3) 是否已刪除 ---');
+let legacyRemaining = 0;
+for (const ch of upperIds) {
+  const oldPath = path.join(enDir, `${ch}.mp3`);
+  if (fs.existsSync(oldPath)) {
+    console.log(`  [FAIL] 舊檔仍存在: audio/en/${ch}.mp3`);
+    legacyRemaining++;
+    errors++;
+  }
+}
+if (legacyRemaining === 0) {
+  console.log('[PASS] 舊版 audio/en/A.mp3 ~ Z.mp3 已全部刪除 (殘留: 0)');
+}
+
+const totalFiles = zhIds.length + upperIds.length + lowerIds.length;
 console.log('\n========================================');
 console.log(`檢查字母數: ${chantCountOk} / 52`);
-console.log(`語音檔通過: ${fileOk} / ${zhIds.length + enIds.length}`);
+console.log(`語音檔通過: ${fileOk} / ${totalFiles}`);
 console.log(`語音檔失敗: ${fileFail}`);
+console.log(`舊檔殘留數: ${legacyRemaining}`);
 console.log(`總錯誤數:   ${errors}`);
 console.log('----------------------------------------');
 if (errors === 0) {

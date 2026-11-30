@@ -512,8 +512,11 @@ const ZH={
   w_start:"要從橘色圓點開始寫喔", w_dir:"方向反了，跟著箭頭寫", w_short:"還沒寫完，要寫到尾巴喔", w_off:"有點跑出去了，慢慢寫",
   p_combo:"一筆寫完，很棒", p_star:"得到一顆星星", p_again:"又完成一次", p_sticker:"太棒了，得到新貼紙"
 };
-/* 字母名稱：單一大寫字母加句點，語音引擎會念成字母名稱 */
-const EN=Object.fromEntries("ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>[c,c+"."]));
+/* 字母名稱：大寫念 Big A.、小寫念 Small A.（字母大寫避免 a 被念成冠詞） */
+const EN=Object.fromEntries([
+  ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(c=>[c,`Big ${c}.`]),
+  ..."abcdefghijklmnopqrstuvwxyz".split("").map(c=>[c,`Small ${c.toUpperCase()}.`])
+]);
 /* 每個字母的口訣（陣列順序＝筆順，一筆一個詞） */
 const CHANT={
   A:["v_xiexia","v_xiexia","v_heng"], B:["v_zhi","v_banyuan","v_banyuan"], C:["v_wan"], D:["v_zhi","v_dabanyuan"],
@@ -537,7 +540,10 @@ const voice={vz:null,ve:null,gen:0,bufs:new Map(),pending:new Map(),active:new S
     this.ve=en.find(v=>nat(v)&&/ana|jenny|aria/i.test(v.name))||en.find(nat)||en.find(v=>/samantha|google us/i.test(v.name))||en[0]||vs.find(v=>/^en/i.test(v.lang))||null; },
   url(token){
     const [lang,key]=token.split(":");
-    return lang==="en"?`audio/en/${key.toUpperCase()}.mp3`:`audio/zh/${key}.mp3`;
+    if(lang==="en"){
+      return key===key.toUpperCase()?`audio/en/big_${key}.mp3`:`audio/en/small_${key}.mp3`;
+    }
+    return `audio/zh/${key}.mp3`;
   },
   load(token){
     if(location.protocol==="file:") return Promise.resolve(null);
@@ -592,7 +598,7 @@ const voice={vz:null,ve:null,gen:0,bufs:new Map(),pending:new Map(),active:new S
     if(!window.speechSynthesis||my!==this.gen) return Promise.resolve();
     if(!this.vz&&!this.ve) this.pick();
     const [lang,key]=token.split(":");
-    const text=lang==="en"?(EN[key.toUpperCase()]||key):(ZH[key]||key);
+    const text=lang==="en"?(EN[key]||(key===key.toUpperCase()?`Big ${key}.`:`Small ${key.toUpperCase()}.`)):(ZH[key]||key);
     return new Promise(res=>{
       let fin=false, timer=null;
       const done=()=>{
@@ -815,7 +821,7 @@ function strokeSub(){ const n=LET[P.ch].s.length; return `第 ${Math.min(P.idx+1
 function preloadPractice(pair){
   const U=pair.toUpperCase(), L=pair.toLowerCase();
   voice.preload([
-    ...chantSeq(U), ...chantSeq(L), "en:"+U,
+    ...chantSeq(U), ...chantSeq(L), "en:"+U, "en:"+L,
     "zh:g_s0","zh:g_s1","zh:g_s2","zh:g_s3",
     "zh:w_start","zh:w_dir","zh:w_short","zh:w_off",
     "zh:p_combo","zh:p_star","zh:p_again","zh:p_sticker"
@@ -1083,7 +1089,7 @@ $("resetBtn").onclick=()=>{ if(!resetArmed){ resetArmed=true; $("resetBtn").text
   prog={}; try{ localStorage.removeItem(KEY); }catch(e){} load(); resetArmed=false; $("resetBtn").textContent="已清除"; renderHome(); };
 
 board.sound=true; tb.sound=true;
-$("pairTitle").addEventListener("click",()=>voice.say(["en:"+P.pair]));
+$("pairTitle").addEventListener("click",()=>voice.say(["en:"+P.pair,"en:"+P.pair.toLowerCase()]));
 $("chant").addEventListener("click",e=>{ const b=e.target.closest(".chip"); if(b) voice.say([b.dataset.k]); });
 function syncAud(){ $("audMusic").setAttribute("aria-pressed",AUD.music); $("audSfx").setAttribute("aria-pressed",AUD.sfx); $("audVoice").setAttribute("aria-pressed",AUD.voice); }
 $("audMusic").onclick=()=>{ AUD.music=!AUD.music; saveAud(); syncAud(); if(!AUD.music) music.stop(); else if(!$("home").hidden){ ctx(); music.play(); } };

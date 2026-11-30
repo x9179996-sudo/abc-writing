@@ -6,14 +6,14 @@
 <title>ABC 寫字本 — 語音檔檢查 (audio_check)</title>
 <style>
   body { font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif; background: #EAF2EF; color: #1E2B37; margin: 0; padding: 24px 16px 48px; }
-  .wrap { max-width: 900px; margin: 0 auto; }
+  .wrap { max-width: 960px; margin: 0 auto; }
   h1 { margin: 0 0 8px; font-size: 28px; }
   .meta { color: #56666F; margin: 0 0 20px; font-size: 15px; }
   .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
   .btn { background: #EE7A16; color: #fff; border: 0; border-radius: 10px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-size: 15px; }
   .btn.sec { background: #1E2B37; }
   h2 { margin: 24px 0 10px; font-size: 20px; border-bottom: 2px solid #DCE8E4; padding-bottom: 6px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
   .item { background: #fff; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 2px 8px rgba(30,43,55,.08); }
   .item.fail { outline: 2px solid #D3443A; background: #fff5f5; }
   .item.playing { outline: 2px solid #EE7A16; }
@@ -27,40 +27,66 @@
 <body>
 <div class="wrap">
   <h1>ABC 寫字本 — 語音檔檢查</h1>
-  <p class="meta">共 58 個語音檔（英文 26 個：en-US-JennyNeural, -15%；中文 32 個：zh-TW-HsiaoChenNeural, -5%）。點擊任一播放鍵試聽。</p>
+  <p class="meta">共 84 個語音檔（英文 52 個：en-US-JennyNeural, -15%；中文 32 個：zh-TW-HsiaoChenNeural, -5%）。點擊任一播放鍵試聽。</p>
   <div class="toolbar">
-    <button class="btn" id="playAllEn" type="button">依序播放 A–Z</button>
+    <button class="btn" id="playAllEn" type="button">依序播放 Big A–Z &amp; Small a–z</button>
     <button class="btn sec" id="stopBtn" type="button">停止播放</button>
     <span id="nowPlaying" class="meta" style="margin:0"></span>
   </div>
-  <h2>英文字母名稱 (audio/en/A.mp3 ～ Z.mp3)</h2>
+  <h2>英文字母名稱 (audio/en/big_A～big_Z, small_a～small_z)</h2>
   <div class="grid" id="enGrid">
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/A.mp3">▶ 播放</button><code class="id">en:A</code><span class="txt">A.</span><span class="dur">0.56s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/B.mp3">▶ 播放</button><code class="id">en:B</code><span class="txt">B.</span><span class="dur">0.49s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/C.mp3">▶ 播放</button><code class="id">en:C</code><span class="txt">C.</span><span class="dur">0.59s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/D.mp3">▶ 播放</button><code class="id">en:D</code><span class="txt">D.</span><span class="dur">0.54s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/E.mp3">▶ 播放</button><code class="id">en:E</code><span class="txt">E.</span><span class="dur">0.52s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/F.mp3">▶ 播放</button><code class="id">en:F</code><span class="txt">F.</span><span class="dur">0.48s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/G.mp3">▶ 播放</button><code class="id">en:G</code><span class="txt">G.</span><span class="dur">0.60s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/H.mp3">▶ 播放</button><code class="id">en:H</code><span class="txt">H.</span><span class="dur">0.64s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/I.mp3">▶ 播放</button><code class="id">en:I</code><span class="txt">I.</span><span class="dur">0.60s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/J.mp3">▶ 播放</button><code class="id">en:J</code><span class="txt">J.</span><span class="dur">0.59s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/K.mp3">▶ 播放</button><code class="id">en:K</code><span class="txt">K.</span><span class="dur">0.57s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/L.mp3">▶ 播放</button><code class="id">en:L</code><span class="txt">L.</span><span class="dur">0.49s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/M.mp3">▶ 播放</button><code class="id">en:M</code><span class="txt">M.</span><span class="dur">0.53s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/N.mp3">▶ 播放</button><code class="id">en:N</code><span class="txt">N.</span><span class="dur">0.56s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/O.mp3">▶ 播放</button><code class="id">en:O</code><span class="txt">O.</span><span class="dur">0.57s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/P.mp3">▶ 播放</button><code class="id">en:P</code><span class="txt">P.</span><span class="dur">0.52s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/Q.mp3">▶ 播放</button><code class="id">en:Q</code><span class="txt">Q.</span><span class="dur">0.60s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/R.mp3">▶ 播放</button><code class="id">en:R</code><span class="txt">R.</span><span class="dur">0.53s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/S.mp3">▶ 播放</button><code class="id">en:S</code><span class="txt">S.</span><span class="dur">0.53s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/T.mp3">▶ 播放</button><code class="id">en:T</code><span class="txt">T.</span><span class="dur">0.55s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/U.mp3">▶ 播放</button><code class="id">en:U</code><span class="txt">U.</span><span class="dur">0.57s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/V.mp3">▶ 播放</button><code class="id">en:V</code><span class="txt">V.</span><span class="dur">0.55s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/W.mp3">▶ 播放</button><code class="id">en:W</code><span class="txt">W.</span><span class="dur">0.79s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/X.mp3">▶ 播放</button><code class="id">en:X</code><span class="txt">X.</span><span class="dur">0.62s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/Y.mp3">▶ 播放</button><code class="id">en:Y</code><span class="txt">Y.</span><span class="dur">0.55s</span></div>
-<div class="item ok"><button class="play" type="button" data-src="../audio/en/Z.mp3">▶ 播放</button><code class="id">en:Z</code><span class="txt">Z.</span><span class="dur">0.60s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_A.mp3">▶ 播放</button><code class="id">en:A (big_A)</code><span class="txt">Big A.</span><span class="dur">0.70s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_B.mp3">▶ 播放</button><code class="id">en:B (big_B)</code><span class="txt">Big B.</span><span class="dur">0.77s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_C.mp3">▶ 播放</button><code class="id">en:C (big_C)</code><span class="txt">Big C.</span><span class="dur">0.89s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_D.mp3">▶ 播放</button><code class="id">en:D (big_D)</code><span class="txt">Big D.</span><span class="dur">0.82s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_E.mp3">▶ 播放</button><code class="id">en:E (big_E)</code><span class="txt">Big E.</span><span class="dur">0.73s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_F.mp3">▶ 播放</button><code class="id">en:F (big_F)</code><span class="txt">Big F.</span><span class="dur">0.82s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_G.mp3">▶ 播放</button><code class="id">en:G (big_G)</code><span class="txt">Big G.</span><span class="dur">0.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_H.mp3">▶ 播放</button><code class="id">en:H (big_H)</code><span class="txt">Big H.</span><span class="dur">0.90s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_I.mp3">▶ 播放</button><code class="id">en:I (big_I)</code><span class="txt">Big I.</span><span class="dur">0.74s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_J.mp3">▶ 播放</button><code class="id">en:J (big_J)</code><span class="txt">Big J.</span><span class="dur">0.85s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_K.mp3">▶ 播放</button><code class="id">en:K (big_K)</code><span class="txt">Big K.</span><span class="dur">0.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_L.mp3">▶ 播放</button><code class="id">en:L (big_L)</code><span class="txt">Big L.</span><span class="dur">0.74s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_M.mp3">▶ 播放</button><code class="id">en:M (big_M)</code><span class="txt">Big M.</span><span class="dur">0.75s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_N.mp3">▶ 播放</button><code class="id">en:N (big_N)</code><span class="txt">Big N.</span><span class="dur">0.75s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_O.mp3">▶ 播放</button><code class="id">en:O (big_O)</code><span class="txt">Big O.</span><span class="dur">0.74s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_P.mp3">▶ 播放</button><code class="id">en:P (big_P)</code><span class="txt">Big P.</span><span class="dur">0.82s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_Q.mp3">▶ 播放</button><code class="id">en:Q (big_Q)</code><span class="txt">Big Q.</span><span class="dur">0.88s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_R.mp3">▶ 播放</button><code class="id">en:R (big_R)</code><span class="txt">Big R.</span><span class="dur">0.76s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_S.mp3">▶ 播放</button><code class="id">en:S (big_S)</code><span class="txt">Big S.</span><span class="dur">0.88s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_T.mp3">▶ 播放</button><code class="id">en:T (big_T)</code><span class="txt">Big T.</span><span class="dur">0.88s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_U.mp3">▶ 播放</button><code class="id">en:U (big_U)</code><span class="txt">Big U.</span><span class="dur">0.76s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_V.mp3">▶ 播放</button><code class="id">en:V (big_V)</code><span class="txt">Big V.</span><span class="dur">0.78s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_W.mp3">▶ 播放</button><code class="id">en:W (big_W)</code><span class="txt">Big W.</span><span class="dur">1.06s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_X.mp3">▶ 播放</button><code class="id">en:X (big_X)</code><span class="txt">Big X.</span><span class="dur">0.90s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_Y.mp3">▶ 播放</button><code class="id">en:Y (big_Y)</code><span class="txt">Big Y.</span><span class="dur">0.86s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/big_Z.mp3">▶ 播放</button><code class="id">en:Z (big_Z)</code><span class="txt">Big Z.</span><span class="dur">0.87s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_a.mp3">▶ 播放</button><code class="id">en:a (small_a)</code><span class="txt">Small A.</span><span class="dur">0.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_b.mp3">▶ 播放</button><code class="id">en:b (small_b)</code><span class="txt">Small B.</span><span class="dur">0.91s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_c.mp3">▶ 播放</button><code class="id">en:c (small_c)</code><span class="txt">Small C.</span><span class="dur">1.01s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_d.mp3">▶ 播放</button><code class="id">en:d (small_d)</code><span class="txt">Small D.</span><span class="dur">0.96s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_e.mp3">▶ 播放</button><code class="id">en:e (small_e)</code><span class="txt">Small E.</span><span class="dur">0.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_f.mp3">▶ 播放</button><code class="id">en:f (small_f)</code><span class="txt">Small F.</span><span class="dur">1.05s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_g.mp3">▶ 播放</button><code class="id">en:g (small_g)</code><span class="txt">Small G.</span><span class="dur">1.03s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_h.mp3">▶ 播放</button><code class="id">en:h (small_h)</code><span class="txt">Small H.</span><span class="dur">1.13s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_i.mp3">▶ 播放</button><code class="id">en:i (small_i)</code><span class="txt">Small I.</span><span class="dur">0.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_j.mp3">▶ 播放</button><code class="id">en:j (small_j)</code><span class="txt">Small J.</span><span class="dur">1.07s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_k.mp3">▶ 播放</button><code class="id">en:k (small_k)</code><span class="txt">Small K.</span><span class="dur">1.05s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_l.mp3">▶ 播放</button><code class="id">en:l (small_l)</code><span class="txt">Small L.</span><span class="dur">0.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_m.mp3">▶ 播放</button><code class="id">en:m (small_m)</code><span class="txt">Small M.</span><span class="dur">1.01s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_n.mp3">▶ 播放</button><code class="id">en:n (small_n)</code><span class="txt">Small N.</span><span class="dur">1.00s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_o.mp3">▶ 播放</button><code class="id">en:o (small_o)</code><span class="txt">Small O.</span><span class="dur">0.95s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_p.mp3">▶ 播放</button><code class="id">en:p (small_p)</code><span class="txt">Small P.</span><span class="dur">0.95s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_q.mp3">▶ 播放</button><code class="id">en:q (small_q)</code><span class="txt">Small Q.</span><span class="dur">1.03s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_r.mp3">▶ 播放</button><code class="id">en:r (small_r)</code><span class="txt">Small R.</span><span class="dur">1.01s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_s.mp3">▶ 播放</button><code class="id">en:s (small_s)</code><span class="txt">Small S.</span><span class="dur">1.13s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_t.mp3">▶ 播放</button><code class="id">en:t (small_t)</code><span class="txt">Small T.</span><span class="dur">1.02s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_u.mp3">▶ 播放</button><code class="id">en:u (small_u)</code><span class="txt">Small U.</span><span class="dur">0.94s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_v.mp3">▶ 播放</button><code class="id">en:v (small_v)</code><span class="txt">Small V.</span><span class="dur">0.97s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_w.mp3">▶ 播放</button><code class="id">en:w (small_w)</code><span class="txt">Small W.</span><span class="dur">1.20s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_x.mp3">▶ 播放</button><code class="id">en:x (small_x)</code><span class="txt">Small X.</span><span class="dur">1.15s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_y.mp3">▶ 播放</button><code class="id">en:y (small_y)</code><span class="txt">Small Y.</span><span class="dur">1.00s</span></div>
+<div class="item ok"><button class="play" type="button" data-src="../audio/en/small_z.mp3">▶ 播放</button><code class="id">en:z (small_z)</code><span class="txt">Small Z.</span><span class="dur">1.02s</span></div>
   </div>
   <h2>中文口訣與提示 (audio/zh/&lt;id&gt;.mp3)</h2>
   <div class="grid" id="zhGrid">
@@ -163,7 +189,7 @@
       if (queueCancel) break;
       await new Promise((r) => setTimeout(r, 150));
     }
-    if (!queueCancel) nowEl.textContent = "A–Z 播放完畢";
+    if (!queueCancel) nowEl.textContent = "52 個字母播放完畢";
   });
 })();
 </script>

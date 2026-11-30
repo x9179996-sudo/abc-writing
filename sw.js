@@ -1,4 +1,4 @@
-const CACHE = "abc-v2-3";
+const CACHE = "abc-v2-4";
 
 const ZH_IDS = [
   "v_zhi", "v_heng", "v_xiexia", "v_xieshang", "v_banyuan", "v_dabanyuan",
@@ -19,7 +19,8 @@ const PRECACHE = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   ...ZH_IDS.map((id) => `./audio/zh/${id}.mp3`),
-  ...EN_IDS.map((ch) => `./audio/en/${ch}.mp3`)
+  ...EN_IDS.map((ch) => `./audio/en/big_${ch}.mp3`),
+  ...EN_IDS.map((ch) => `./audio/en/small_${ch.toLowerCase()}.mp3`)
 ];
 
 self.addEventListener("install", (event) => {
