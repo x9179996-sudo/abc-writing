@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ABC 寫字本</title>
+<meta name="author" content="臺北市景美國小 鍾子韶老師、何進益老師">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#EE7A16">
@@ -176,7 +177,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outlin
 .page-wrap .page{transform-origin:0 0}
 
 /* A4 練習單（列印用，固定黑白） */
-.page{width:210mm;height:297mm;padding:12mm 12mm 10mm;background:#fff;color:#111;display:flex;flex-direction:column;gap:2mm;overflow:hidden;font-family:var(--font-ui)}
+.page{position:relative;width:210mm;height:297mm;padding:12mm 12mm 10mm;background:#fff;color:#111;display:flex;flex-direction:column;gap:2mm;overflow:hidden;font-family:var(--font-ui)}
 .p-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6mm solid #111;padding-bottom:2mm}
 .p-title{font-size:20pt;font-weight:900}
 .p-title b{font-family:var(--font-display);font-size:30pt;margin-left:2mm}
@@ -196,6 +197,14 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outlin
 .p-nc{fill:#E8730C}
 .p-nt{fill:#fff;font:700 20px "Fredoka","Noto Sans TC",sans-serif;text-anchor:middle;dominant-baseline:central}
 .p-sd{fill:#E8730C}
+.p-foot{position:absolute;left:12mm;right:12mm;bottom:5mm;text-align:center;font-size:9pt;color:#666;line-height:1.2}
+.credit{margin-top:14px;padding-top:14px;border-top:1px solid var(--chip);line-height:1.65;overflow-wrap:break-word}
+.credit p{margin:0 0 4px}
+.credit p:last-child{margin-bottom:0}
+.credit .credit-author{font-size:19px;font-weight:700;color:var(--ink)}
+.credit .credit-sub{font-size:16px;color:var(--muted)}
+.credit a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.t-credit{margin:12px 0 0;text-align:center;font-size:15px;color:var(--muted);font-weight:700}
 #printArea{display:none}
 @media print{
   @page{size:A4;margin:0}
@@ -271,6 +280,11 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outlin
       <p>星星紀錄只存在這台裝置上。可以把這個網頁加到手機主畫面，沒有網路也能練習。</p>
       <button class="btn small ghost" id="resetBtn">清除這台裝置的紀錄</button>
     </div>
+    <div class="credit">
+      <p class="credit-author">臺北市景美國小　鍾子韶老師、何進益老師　製作</p>
+      <p class="credit-sub">與 AI 協作開發（Claude、Gemini）｜語音：Microsoft 自然語音（曉臻、Jenny）</p>
+      <p class="credit-sub">© 2026　採用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 授權：歡迎老師與家長免費使用、分享與改編，請註明出處，不可商用。</p>
+    </div>
   </section>
 
   <!-- 練習頁 -->
@@ -319,6 +333,7 @@ button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outlin
       <button class="btn" id="tClear">清除筆跡</button>
       <button class="btn" id="tFull">全螢幕</button>
     </div>
+    <p class="t-credit">臺北市景美國小　鍾子韶老師、何進益老師　製作</p>
   </section>
 </div>
 
@@ -1038,7 +1053,7 @@ function sheetHTML(U){ const L=U.toLowerCase();
     [["筆順",rowDecomp(ch)],["描寫",rowRepeat(ch,"p-trace")],["虛線",rowRepeat(ch,"p-dash")],["自己寫",rowRepeat(ch,null,true)]]
     .map(([lab,inner])=>`<div class="p-row"><div class="p-lab">${lab}</div>${rowSVG(inner)}</div>`).join("");
   return `<div class="page"><div class="p-head"><div class="p-title">英文字母書寫練習<b>${U}${L}</b></div><div class="p-name">座號＿＿＿　姓名＿＿＿＿＿＿＿</div></div>
-    <div class="p-tip">第 3 條線是實線（基線），字母要坐在實線上。橘色是這一筆，數字是第幾筆。</div>${sec(U,"大寫")}${sec(L,"小寫")}</div>`; }
+    <div class="p-tip">第 3 條線是實線（基線），字母要坐在實線上。橘色是這一筆，數字是第幾筆。</div>${sec(U,"大寫")}${sec(L,"小寫")}<div class="p-foot">臺北市景美國小　鍾子韶老師、何進益老師　製作｜CC BY-NC-SA 4.0</div></div>`; }
 
 let curSheetList = OPEN;
 function openSheets(list){

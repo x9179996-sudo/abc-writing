@@ -85,3 +85,13 @@ node tools/make_pdf.js
 ```bash
 node tools/verify_and_screenshot.js
 ```
+
+---
+
+## 作者與授權
+
+臺北市景美國小　鍾子韶老師、何進益老師　製作  
+與 AI 協作開發（Claude、Gemini）｜語音：Microsoft 自然語音（曉臻、Jenny）  
+© 2026　採用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant) 授權：歡迎老師與家長免費使用、分享與改編，請註明出處，不可商用。
+
+語音由 edge-tts 產生（Microsoft 自然語音），僅供非商業教學使用。

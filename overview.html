@@ -77,6 +77,18 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
   .page-break{page-break-before:always}
 }
 .print-head{display:none}
+.credit{margin-top:32px;padding-top:16px;border-top:2px solid var(--chip);line-height:1.65;overflow-wrap:break-word}
+.credit p{margin:0 0 4px}
+.credit p:last-child{margin-bottom:0}
+.credit .credit-author{font-size:18px;font-weight:700;color:var(--ink)}
+.credit .credit-sub{font-size:15px;color:var(--muted)}
+.credit a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+@media print{
+  .credit{margin-top:14px;padding-top:8px;border-top:1px solid #999;page-break-inside:avoid}
+  .credit .credit-author{font-size:10.5pt;color:#000}
+  .credit .credit-sub{font-size:9pt;color:#333}
+  .credit a{color:#000;text-decoration:none}
+}
 </style>
 </head>
 <body>
@@ -121,6 +133,11 @@ header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-betw
 
   <h2 class="sec-title">小寫字母（a – z）<span>共 26 個字母</span></h2>
   <div class="grid" id="gridLower"></div>
+  <footer class="credit">
+    <p class="credit-author">臺北市景美國小　鍾子韶老師、何進益老師　製作</p>
+    <p class="credit-sub">與 AI 協作開發（Claude、Gemini）｜語音：Microsoft 自然語音（曉臻、Jenny）</p>
+    <p class="credit-sub">© 2026　採用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a> 授權：歡迎老師與家長免費使用、分享與改編，請註明出處，不可商用。</p>
+  </footer>
 </div>
 
 <script>

@@ -1,6 +1,7 @@
 {
   "name": "ABC 寫字本",
   "short_name": "ABC 寫字本",
+  "description": "臺北市景美國小 鍾子韶老師、何進益老師製作的一年級英文字母書寫練習",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
